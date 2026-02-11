@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications of Static Electricity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        /* VDG Enhancements */
+        .hair {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: bottom center;
+        }
+
+        .charging .hair {
+            transform: scaleY(1.8) rotate(var(--angle));
+        }
+
+        @keyframes beltScroll {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: 30; }
+        }
+
+        .belt-active {
+            animation: beltScroll 0.5s linear infinite;
+        }
+
+        @keyframes chargeMove {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-150px); opacity: 0; }
+        }
+
+        .charge-particle {
+            animation: chargeMove 1.5s linear infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .spark-active {
+            animation: flicker 0.1s steps(2) infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+            100% { transform: translateY(-150px) translateX(20px); opacity: 0; }
+        }
+
+        .smoke-particle {
+            animation: drift 3s infinite linear;
+        }
+
+        /* Spray Paint Animation */
+        @keyframes spray {
+            0% { transform: translateX(0) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100px) scale(1.5); opacity: 0; }
+        }
+        .paint-drop {
+            animation: spray 1.5s infinite ease-out;
+        }
+
+        /* Photocopier Animation */
+        @keyframes scan {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(120px); }
+        }
+        .scanner-bar {
+            animation: scan 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header & Hero -->
+    <header class="gradient-bg text-white py-16 px-6 text-center shadow-xl">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Static Electricity</h1>
+            <p class="text-xl text-slate-300">Exploring Applications, Explanations, and Dangers</p>
+            
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
+                    <h3 class="text-xl font-semibold mb-3"><i class="fas fa-bullseye mr-2"></i> Learning Objectives</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-200">
+                        <li>State different applications of static electricity</li>
+                        <li>Explain the physics behind these applications</li>
+                        <li>Identify the dangers associated with static charge</li>
+                    </ul>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
+                    <h3 class="text-xl font-semibold mb-3"><i class="fas fa-key mr-2"></i> Keywords</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-500/30 px-3 py-1 rounded-full text-sm border border-blue-400/50">Static electricity</span>
+                        <span class="bg-blue-500/30 px-3 py-1 rounded-full text-sm border border-blue-400/50">Induction of charge</span>
+                        <span class="bg-blue-500/30 px-3 py-1 rounded-full text-sm border border-blue-400/50">Potential difference</span>
+                        <span class="bg-blue-500/30 px-3 py-1 rounded-full text-sm border border-blue-400/50">Spark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <!-- Van der Graaff Section -->
+        <section id="vdg" class="mb-20 bg-white rounded-3xl shadow-lg overflow-hidden border border-slate-100">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <div class="p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mt-2 mb-4">Van der Graaff Generator</h2>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-slate-700 mb-2">How it Works:</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <span class="text-blue-500 mr-2">•</span>
+                                <p class="text-sm">Rubber belt rubs against a plastic roller, causing <strong>friction</strong>.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-500 mr-2">•</span>
+                                <p class="text-sm">Plastic roller loses electrons to the belt (insulator).</p>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-500 mr-2">•</span>
+                                <p class="text-sm">Electrons are conducted onto the metallic dome.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-6 p-5 bg-blue-50 rounded-2xl border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2 flex items-center">
+                            <i class="fas fa-hand-pointer mr-2"></i> Touching the Dome
+                        </h4>
+                        <p class="text-sm text-blue-900 leading-relaxed">
+                            Touching the dome of an operating generator causes one's <strong>hair to stand up</strong>.
+                        </p>
+                        <div class="mt-3 space-y-2">
+                            <p class="text-xs font-bold text-blue-700 uppercase tracking-tight">Scientific Explanation:</p>
+                            <p class="text-xs text-blue-800">
+                                As the dome is touched, <strong>electrons are conducted on to the body</strong>. These electrons concentrate in the hair and <strong>repel each other</strong>, forcing hairs away from each other.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-amber-50 border-l-4 border-amber-400 rounded-r-lg">
+                        <p class="text-xs text-amber-800">
+                            <strong>Safety Note:</strong> Stand on an <strong>insulating platform</strong> (e.g. plastic stool). It prevents electrocution as it won't allow charges to be conducted to the earth.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-50 p-8 flex flex-col items-center justify-center border-l border-slate-100">
+                    <div id="vdg-container" class="relative">
+                        <!-- SVG Diagram -->
+                        <svg width="280" height="340" viewBox="0 0 280 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="overflow-visible">
+                            <!-- Base -->
+                            <rect x="60" y="280" width="120" height="40" rx="10" fill="#475569"/>
+                            
+                            <!-- Belt Assembly -->
+                            <rect x="110" y="110" width="20" height="170" rx="10" fill="#334155"/>
+                            <rect id="vdg-belt" x="110" y="110" width="20" height="170" rx="10" stroke="#1e293b" stroke-width="2" stroke-dasharray="10 5" />
+                            
+                            <!-- Charges Group -->
+                            <g id="charge-container"></g>
+
+                            <!-- Dome -->
+                            <circle cx="120" cy="80" r="70" fill="url(#domeGrad)" stroke="#94a3b8" stroke-width="2"/>
+                            <defs>
+                                <radialGradient id="domeGrad" cx="30%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#f1f5f9"/>
+                                    <stop offset="100%" stop-color="#94a3b8"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Spark Path -->
+                            <path id="spark-line" d="M180 40 L195 25 L190 45 L205 35" stroke="#60a5fa" stroke-width="2" opacity="0" />
+
+                            <!-- Person (Simplified) -->
+                            <g id="stickman">
+                                <circle cx="210" cy="80" r="15" fill="#fca5a5"/>
+                                <rect x="208" y="95" width="4" height="40" fill="#fca5a5"/>
+                                <!-- Hair -->
+                                <g id="hair-group">
+                                    <line class="hair" x1="210" y1="65" x2="210" y2="40" stroke="#451a03" stroke-width="1.5" style="--angle: 0deg"/>
+                                    <line class="hair" x1="206" y1="67" x2="190" y2="45" stroke="#451a03" stroke-width="1.5" style="--angle: -35deg"/>
+                                    <line class="hair" x1="214" y1="67" x2="230" y2="45" stroke="#451a03" stroke-width="1.5" style="--angle: 35deg"/>
+                                    <line class="hair" x1="204" y1="72" x2="180" y2="60" stroke="#451a03" stroke-width="1.5" style="--angle: -60deg"/>
+                                    <line class="hair" x1="216" y1="72" x2="240" y2="60" stroke="#451a03" stroke-width="1.5" style="--angle: 60deg"/>
+                                    <line class="hair" x1="208" y1="65" x2="200" y2="35" stroke="#451a03" stroke-width="1.5" style="--angle: -15deg"/>
+                                    <line class="hair" x1="212" y1="65" x2="220" y2="35" stroke="#451a03" stroke-width="1.5" style="--angle: 15deg"/>
+                                </g>
+                                <!-- Arm -->
+                                <line x1="210" y1="95" x2="188" y2="80" stroke="#fca5a5" stroke-width="4" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <button onclick="toggleVDG()" id="vdg-btn" class="mt-6 px-8 py-3 bg-blue-600 text-white rounded-full font-bold shadow-lg hover:bg-blue-700 active:scale-95 transition-all">
+                        Turn Generator ON
+                    </button>
+                    <p class="mt-4 text-xs text-slate-400">Watch the electrons travel up the belt to the dome.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smoke Precipitator Section -->
+        <section id="precipitator" class="mb-20 bg-white rounded-3xl shadow-lg overflow-hidden border border-slate-100">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                <div class="bg-slate-900 p-8 flex flex-col items-center justify-center relative overflow-hidden order-last lg:order-first">
+                    <div id="smoke-sim" class="relative h-64 w-40 border-x-4 border-slate-700 bg-slate-800">
+                        <div class="absolute top-10 left-0 w-full flex justify-between px-2">
+                            <div class="h-40 w-2 bg-slate-500 rounded-full" title="Earthed Plate"></div>
+                            <div class="h-40 w-1 bg-red-500 shadow-[0_0_10px_red]" title="High Voltage Grid"></div>
+                            <div class="h-40 w-2 bg-slate-500 rounded-full" title="Earthed Plate"></div>
+                        </div>
+                        <div id="particle-container"></div>
+                    </div>
+                    <div class="mt-6 flex gap-4">
+                        <div class="flex items-center gap-2"><div class="w-3 h-3 bg-red-500 rounded-full"></div> <span class="text-xs text-slate-300">HV Grid</span></div>
+                        <div class="flex items-center gap-2"><div class="w-3 h-3 bg-slate-500 rounded-full"></div> <span class="text-xs text-slate-300">Earthed Plate</span></div>
+                    </div>
+                </div>
+                <div class="p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mt-2 mb-6">Smoke Precipitator</h2>
+                    <p class="text-slate-600 mb-6">Fitted in factory chimneys to remove harmful soot particles and reduce <strong>global dimming</strong>.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-green-50 text-green-600 rounded-xl"><i class="fas fa-atom"></i></div>
+                            <div>
+                                <h4 class="font-bold">Ionisation</h4>
+                                <p class="text-sm text-slate-500">Smoke passes through a high-voltage metal grid, causing smoke particles to gain charge (ionise).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-green-50 text-green-600 rounded-xl"><i class="fas fa-magnet"></i></div>
+                            <div>
+                                <h4 class="font-bold">Attraction</h4>
+                                <p class="text-sm text-slate-500">Charged particles are attracted to opposite-charged earthed metal plates on the chimney walls.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-green-50 text-green-600 rounded-xl"><i class="fas fa-broom"></i></div>
+                            <div>
+                                <h4 class="font-bold">Collection</h4>
+                                <p class="text-sm text-slate-500">Particles lose their charge upon contact, clump together, and fall down for collection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Painting & Photocopiers -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+            <!-- Spray Painting Illustration -->
+            <div class="bg-indigo-600 rounded-3xl p-8 text-white shadow-xl flex flex-col items-center">
+                <svg width="200" height="150" viewBox="0 0 200 150" class="mb-6">
+                    <!-- Car Surface (Earthed) -->
+                    <path d="M120 40 Q190 40 190 80 L190 120 L110 120 Z" fill="#4338ca" stroke="white" stroke-width="2"/>
+                    <text x="145" y="110" fill="white" font-size="10" font-weight="bold">EARTHED (-)</text>
+                    
+                    <!-- Spray Gun -->
+                    <rect x="10" y="60" width="40" height="20" rx="5" fill="#1e1b4b"/>
+                    <rect x="15" y="80" width="10" height="30" fill="#1e1b4b"/>
+                    
+                    <!-- Paint Mist -->
+                    <g>
+                        <circle class="paint-drop" cx="60" cy="70" r="3" fill="#818cf8" style="animation-delay: 0s"/>
+                        <circle class="paint-drop" cx="60" cy="75" r="3" fill="#818cf8" style="animation-delay: 0.2s"/>
+                        <circle class="paint-drop" cx="60" cy="65" r="3" fill="#818cf8" style="animation-delay: 0.4s"/>
+                        <text x="75" y="60" fill="#c7d2fe" font-size="12" font-weight="bold">(+)</text>
+                    </g>
+                </svg>
+                <h3 class="text-2xl font-bold mb-4">Spray Painting</h3>
+                <p class="text-indigo-100 mb-4">
+                    The car is earthed (given a charge), and the paint droplets are given the <strong>opposite charge</strong>.
+                </p>
+                <ul class="list-disc list-inside text-indigo-100 text-sm space-y-2">
+                    <li>Droplets repel each other (fine mist)</li>
+                    <li>Droplets are attracted to all parts of the car</li>
+                    <li>Results in an even coat and less wasted paint</li>
+                </ul>
+            </div>
+
+            <!-- Photocopier Illustration -->
+            <div class="bg-purple-600 rounded-3xl p-8 text-white shadow-xl flex flex-col items-center">
+                <svg width="200" height="150" viewBox="0 0 200 150" class="mb-6">
+                    <!-- Copier Body -->
+                    <rect x="40" y="40" width="120" height="80" rx="5" fill="#4c1d95" stroke="white" stroke-width="2"/>
+                    <rect x="50" y="50" width="100" height="10" fill="white" opacity="0.3"/> <!-- Glass top -->
+                    
+                    <!-- Drum -->
+                    <circle cx="100" cy="85" r="20" fill="none" stroke="#d8b4fe" stroke-width="3" stroke-dasharray="4 2"/>
+                    <text x="90" y="88" fill="white" font-size="8">DRUM</text>
+                    
+                    <!-- Scanner Bar -->
+                    <line class="scanner-bar" x1="40" y1="55" x2="60" y2="55" stroke="#a78bfa" stroke-width="4"/>
+                    
+                    <!-- Paper -->
+                    <rect x="45" y="110" width="30" height="5" fill="white"/>
+                </svg>
+                <h3 class="text-2xl font-bold mb-4">Photocopiers</h3>
+                <p class="text-purple-100 mb-4">
+                    Static electricity is used to attract toner (ink powder) to specific areas on a charged drum.
+                </p>
+                <ul class="list-disc list-inside text-purple-100 text-sm space-y-2">
+                    <li>Image is projected onto a charged drum</li>
+                    <li>Light makes charge leak away</li>
+                    <li>Ink only sticks to the remaining charged (dark) areas</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dangers Section -->
+        <section id="dangers" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12">Dangers of Static Electricity</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 flex items-center gap-6">
+                    <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 text-red-500">
+                        <i class="fas fa-bolt text-4xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Lightning</h4>
+                        <p class="text-slate-600 text-sm italic">Potential Difference</p>
+                        <p class="text-slate-500 text-sm mt-2">When PD becomes too high between cloud and earth, electrons jump the gap, creating a massive spark.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 flex items-center gap-6">
+                    <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 text-orange-500">
+                        <i class="fas fa-gas-pump text-4xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Fuel Station Fires</h4>
+                        <p class="text-slate-600 text-sm italic">Unintended Sparks</p>
+                        <p class="text-slate-500 text-sm mt-2">Fuel flowing creates charge. If not earthed, a spark can jump and ignite flammable vapours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check UI -->
+        <section class="mb-20 bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-slate-200">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h2 class="text-3xl font-bold">Progress Check</h2>
+            </div>
+            
+            <div class="space-y-8" id="progress-check-list">
+                <!-- Question 1 -->
+                <div class="space-y-3" data-qid="0">
+                    <p class="font-semibold text-lg">1. Why does a person’s hair stand up when they hold on to a Van der Graff generator?</p>
+                    <textarea class="w-full p-4 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all" rows="2" placeholder="Enter your explanation..."></textarea>
+                    <div class="feedback-box hidden p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="space-y-3" data-qid="1">
+                    <p class="font-semibold text-lg">2. Why should a person stand on an insulating platform before touching an operating Van der Graff generator?</p>
+                    <textarea class="w-full p-4 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all" rows="2" placeholder="Enter your explanation..."></textarea>
+                    <div class="feedback-box hidden p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="space-y-3" data-qid="2">
+                    <p class="font-semibold text-lg">3. Why is a spark created when charges build up?</p>
+                    <textarea class="w-full p-4 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all" rows="2" placeholder="Enter your explanation..."></textarea>
+                    <div class="feedback-box hidden p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="space-y-3" data-qid="3">
+                    <p class="font-semibold text-lg">4. How does a smoke precipitator work?</p>
+                    <textarea class="w-full p-4 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all" rows="2" placeholder="Enter your explanation..."></textarea>
+                    <div class="feedback-box hidden p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="space-y-3" data-qid="4">
+                    <p class="font-semibold text-lg">5. Explain how electrostatic spray painting works.</p>
+                    <textarea class="w-full p-4 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none transition-all" rows="2" placeholder="Enter your explanation..."></textarea>
+                    <div class="feedback-box hidden p-3 rounded-lg text-sm font-medium"></div>
+                </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-4">
+                <button onclick="checkProgressAnswers()" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:bg-blue-700 transition-all flex items-center gap-2">
+                    <i class="fas fa-check-double"></i> Mark Answers
+                </button>
+                <button onclick="resetProgress()" class="bg-slate-200 text-slate-700 px-8 py-3 rounded-xl font-bold hover:bg-slate-300 transition-all">
+                    Clear All
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-12 px-6 text-center">
+        <p class="text-sm">Created for Educational Purposes &bull; Based on Stematrix content</p>
+    </footer>
+
+    <script>
+        // --- Van der Graaff Simulation ---
+        let vdgActive = false;
+        let chargeTimer;
+
+        function toggleVDG() {
+            vdgActive = !vdgActive;
+            const container = document.getElementById('vdg-container');
+            const btn = document.getElementById('vdg-btn');
+            const belt = document.getElementById('vdg-belt');
+            const chargeBox = document.getElementById('charge-container');
+            const spark = document.getElementById('spark-line');
+            
+            if(vdgActive) {
+                container.classList.add('charging');
+                belt.classList.add('belt-active');
+                spark.classList.add('spark-active');
+                btn.innerText = "Turn Generator OFF";
+                btn.classList.replace('bg-blue-600', 'bg-red-500');
+                
+                chargeTimer = setInterval(() => {
+                    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    c.setAttribute("cx", "120");
+                    c.setAttribute("cy", "260");
+                    c.setAttribute("r", "3");
+                    c.setAttribute("fill", "#60a5fa");
+                    c.classList.add('charge-particle');
+                    chargeBox.appendChild(c);
+                    setTimeout(() => c.remove(), 1500);
+                }, 150);
+
+            } else {
+                container.classList.remove('charging');
+                belt.classList.remove('belt-active');
+                spark.classList.remove('spark-active');
+                btn.innerText = "Turn Generator ON";
+                btn.classList.replace('bg-red-500', 'bg-blue-600');
+                clearInterval(chargeTimer);
+            }
+        }
+
+        // --- Smoke Simulation ---
+        function createSmoke() {
+            const container = document.getElementById('particle-container');
+            const particle = document.createElement('div');
+            particle.className = 'smoke-particle absolute bottom-0 bg-slate-400 rounded-full';
+            const size = Math.random() * 8 + 4;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = (Math.random() * 80 + 10) + '%';
+            
+            container.appendChild(particle);
+            setTimeout(() => particle.remove(), 3000);
+        }
+        setInterval(createSmoke, 200);
+
+        // --- Progress Check Marking Logic ---
+        const markingCriteria = [
+            {
+                keywords: ["electron", "repel", "concentrate"],
+                model: "Electrons concentrate in their hair and repel each other, causing the hair to stand up."
+            },
+            {
+                keywords: ["insulate", "platform", "electrocution", "ground", "earth"],
+                model: "To prevent electrocution by insulating the body from the ground, stopping charges from flowing out."
+            },
+            {
+                keywords: ["potential", "difference", "voltage", "jump", "gap"],
+                model: "A spark is created when the potential difference (voltage) becomes too high, causing electrons to jump the gap."
+            },
+            {
+                keywords: ["ionise", "smoke", "plate", "attract", "charged"],
+                model: "Smoke particles are ionised by a grid, then attracted to oppositely charged earthed plates where they fall."
+            },
+            {
+                keywords: ["opposite", "charge", "attract", "repel", "even", "uniform"],
+                model: "The spray gun charges paint droplets so they repel each other into a mist, but attract to the earthed car for an even coat."
+            }
+        ];
+
+        function checkProgressAnswers() {
+            const list = document.getElementById('progress-check-list');
+            const items = list.querySelectorAll('[data-qid]');
+
+            items.forEach(item => {
+                const qid = item.getAttribute('data-qid');
+                const userText = item.querySelector('textarea').value.toLowerCase();
+                const feedback = item.querySelector('.feedback-box');
+                const criteria = markingCriteria[qid];
+                
+                let foundKeywords = criteria.keywords.filter(k => userText.includes(k));
+                let score = foundKeywords.length / criteria.keywords.length;
+
+                feedback.classList.remove('hidden', 'bg-green-100', 'bg-amber-100', 'bg-red-100', 'text-green-800', 'text-amber-800', 'text-red-800');
+
+                if (userText.trim().length === 0) {
+                    feedback.innerText = "Please provide an answer.";
+                    feedback.classList.add('bg-red-100', 'text-red-800', 'hidden');
+                    return;
+                }
+
+                feedback.classList.remove('hidden');
+                
+                if (score >= 0.6) {
+                    feedback.innerHTML = `<i class="fas fa-check-circle mr-1"></i> Correct! <br><span class="opacity-75">Model: ${criteria.model}</span>`;
+                    feedback.classList.add('bg-green-100', 'text-green-800');
+                } else if (score > 0) {
+                    feedback.innerHTML = `<i class="fas fa-info-circle mr-1"></i> Partially correct. Try to include words like: ${criteria.keywords.join(', ')}. <br><span class="opacity-75">Model: ${criteria.model}</span>`;
+                    feedback.classList.add('bg-amber-100', 'text-amber-800');
+                } else {
+                    feedback.innerHTML = `<i class="fas fa-times-circle mr-1"></i> Incorrect. <br><span class="opacity-75">Key concept: ${criteria.model}</span>`;
+                    feedback.classList.add('bg-red-100', 'text-red-800');
+                }
+            });
+        }
+
+        function resetProgress() {
+            const list = document.getElementById('progress-check-list');
+            list.querySelectorAll('textarea').forEach(t => t.value = '');
+            list.querySelectorAll('.feedback-box').forEach(f => f.classList.add('hidden'));
+        }
+    </script>
+</body>
+</html>
